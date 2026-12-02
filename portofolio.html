@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nama Kamu — Fotografi & Multimedia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FCFCFA;
+    --bg-alt: #F2F1EB;
+    --line: #DDDAD1;
+    --ink: #201F1D;
+    --ink-soft: #726E66;
+    --accent: #4A5D46;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  h1, h2, .serif{
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+  }
+
+  a{ color: inherit; text-decoration:none; }
+
+  img{ display:block; max-width:100%; }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* ---------- Nav ---------- */
+  nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(252,252,250,0.88);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height: 72px;
+  }
+  .nav-name{
+    font-family:'Newsreader', serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+  }
+  .nav-links{
+    display:flex;
+    gap: 34px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .nav-links a{ position:relative; padding-bottom: 4px; transition: color .25s ease; }
+  .nav-links a:hover{ color: var(--ink); }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; right:100%;
+    bottom:0;
+    height:1px;
+    background: var(--accent);
+    transition: right .3s ease;
+  }
+  .nav-links a:hover::after{ right:0; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position: relative;
+    height: 92vh;
+    min-height: 560px;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+  }
+  .hero-img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter: grayscale(1) contrast(1.05);
+    opacity: 0;
+    transform: scale(1.06);
+    animation: heroReveal 1.6s ease forwards;
+  }
+  @keyframes heroReveal{
+    to{ opacity:1; transform:scale(1); }
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: linear-gradient(0deg, rgba(20,19,17,0.55) 0%, rgba(20,19,17,0.05) 55%);
+  }
+  .hero-content{
+    position:relative;
+    z-index:2;
+    padding: 0 40px 64px;
+    width:100%;
+    color: #FBFAF6;
+  }
+  .hero-content .eyebrow{
+    font-size: 0.85rem;
+    color: #E5E2D8;
+    margin-bottom: 14px;
+  }
+  .hero-content h1{
+    font-size: clamp(2.6rem, 7vw, 5.4rem);
+    line-height: 1.02;
+    max-width: 900px;
+  }
+  .hero-content p{
+    margin-top: 18px;
+    max-width: 480px;
+    font-size: 1.02rem;
+    color: #EFEDE5;
+  }
+
+  /* ---------- Section basics ---------- */
+  section{ padding: 110px 0; }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom: 56px;
+    gap: 24px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+  }
+  .section-head h2{ font-size: 2rem; }
+  .section-head .num{
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- About ---------- */
+  .about{ background: var(--bg-alt); }
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 80px;
+  }
+  .about p{ max-width: 54ch; color: var(--ink); font-size: 1.05rem; }
+  .about p + p{ margin-top: 18px; }
+  .facts{ display:flex; flex-direction:column; gap: 26px; }
+  .fact-item{ border-top: 1px solid var(--line); padding-top: 14px; }
+  .fact-item span{ display:block; }
+  .fact-item .label{ font-size: 0.8rem; color: var(--ink-soft); margin-bottom: 4px; }
+  .fact-item .value{ font-size: 1.02rem; }
+
+  /* ---------- Work / Gallery ---------- */
+  .filters{
+    display:flex;
+    gap: 28px;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  .filters button{
+    background:none; border:none; cursor:pointer;
+    font-family:'Work Sans', sans-serif;
+    font-size: 0.92rem;
+    color: inherit;
+    padding: 4px 0;
+    border-bottom: 1px solid transparent;
+    transition: color .25s ease, border-color .25s ease;
+  }
+  .filters button:hover{ color: var(--ink); }
+  .filters button.active{ color: var(--ink); border-color: var(--accent); }
+
+  .gallery{
+    display:grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 130px;
+    gap: 18px;
+    margin-top: 46px;
+  }
+  .g-item{
+    position: relative;
+    overflow:hidden;
+    background: #E9E7DF;
+    cursor:pointer;
+  }
+  .g-item img{
+    width:100%; height:100%;
+    object-fit:cover;
+    filter: grayscale(1);
+    transition: transform .6s ease, filter .6s ease;
+  }
+  .g-item:hover img{ transform: scale(1.04); filter: grayscale(0.15); }
+  .g-cap{
+    position:absolute; left:0; right:0; bottom:0;
+    padding: 14px 16px;
+    font-size: 0.8rem;
+    color:#FBFAF6;
+    background: linear-gradient(0deg, rgba(20,19,17,0.65), rgba(20,19,17,0));
+    opacity:0;
+    transition: opacity .3s ease;
+  }
+  .g-item:hover .g-cap{ opacity:1; }
+
+  .g-item.s1{ grid-column: span 2; grid-row: span 3; }
+  .g-item.s2{ grid-column: span 3; grid-row: span 2; }
+  .g-item.s3{ grid-column: span 3; grid-row: span 4; }
+  .g-item.s4{ grid-column: span 3; grid-row: span 2; }
+  .g-item.s5{ grid-column: span 4; grid-row: span 3; }
+  .g-item.s6{ grid-column: span 2; grid-row: span 2; }
+  .g-item.s7{ grid-column: span 3; grid-row: span 3; }
+  .g-item.s8{ grid-column: span 3; grid-row: span 3; }
+  .g-item.hidden{ display:none; }
+
+  /* ---------- Statement ---------- */
+  .statement{
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .statement blockquote{
+    font-family:'Newsreader', serif;
+    font-style: italic;
+    font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+    line-height:1.35;
+    max-width: 880px;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact{ background: var(--bg-alt); }
+  .contact-grid{
+    display:grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items:end;
+  }
+  .contact h2{
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    max-width: 640px;
+  }
+  .contact-links{
+    display:flex;
+    flex-direction:column;
+    gap: 16px;
+    font-size: 1.05rem;
+  }
+  .contact-links a{
+    display:flex; justify-content:space-between; align-items:center;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    transition: color .25s ease, border-color .25s ease;
+  }
+  .contact-links a:hover{ color: var(--accent); border-color: var(--accent); }
+
+  footer{
+    padding: 26px 0 40px;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+  }
+
+  @media (max-width: 860px){
+    .wrap{ padding: 0 24px; }
+    nav .wrap{ height:64px; }
+    .nav-links{ gap:18px; font-size:0.82rem; }
+    section{ padding: 72px 0; }
+    .about-grid, .contact-grid{ grid-template-columns: 1fr; gap: 40px; }
+    .gallery{ grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; }
+    .g-item.s1,.g-item.s2,.g-item.s3,.g-item.s4,.g-item.s5,.g-item.s6,.g-item.s7,.g-item.s8{
+      grid-column: span 1; grid-row: span 2;
+    }
+    .filters{ flex-wrap: wrap; gap: 16px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-name serif">Nama Kamu</div>
+    <div class="nav-links">
+      <a href="#about">Tentang</a>
+      <a href="#work">Karya</a>
+      <a href="#contact">Kontak</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO: ganti hero-img src dengan foto terbaikmu, dan teks di bawah dengan nama & taglinemu -->
+<header class="hero">
+  <img class="hero-img" src="https://picsum.photos/seed/portrait-main/1600/1000" alt="Foto utama">
+  <div class="hero-content">
+    <div class="eyebrow serif">Fotografi & Multimedia</div>
+    <h1>Nama Kamu</h1>
+    <p>Mahasiswa Fotografi Multimedia — bercerita lewat gambar diam dan bergerak, dari momen manusia sehari-hari hingga dokumentasi acara.</p>
+  </div>
+</header>
+
+<!-- TENTANG: ganti paragraf dan daftar fakta di bawah sesuai dirimu -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <h2 class="serif" style="margin-bottom:24px;">Tentang</h2>
+      <p>Saya sedang menempuh studi Fotografi Multimedia dan tertarik pada cara gambar dan video bisa menyampaikan cerita yang sering luput dari kata-kata. Sebagian besar kerja saya berangkat dari pengamatan sehari-hari — ruang publik, interaksi manusia, dan detail kecil yang jarang diperhatikan.</p>
+      <p>Selain memotret, saya juga mengerjakan proyek multimedia sederhana: video pendek, dokumentasi acara, dan eksperimen visual yang menggabungkan foto dengan suara atau teks.</p>
+    </div>
+    <div class="facts">
+      <div class="fact-item">
+        <span class="label">Fokus</span>
+        <span class="value">Human interest, still life, dokumentasi acara</span>
+      </div>
+      <div class="fact-item">
+        <span class="label">Studi</span>
+        <span class="value">Fotografi Multimedia</span>
+      </div>
+      <div class="fact-item">
+        <span class="label">Peralatan</span>
+        <span class="value">Kamera mirrorless, lensa 35mm & 50mm</span>
+      </div>
+      <div class="fact-item">
+        <span class="label">Berbasis di</span>
+        <span class="value">Kota Kamu</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KARYA: ganti src tiap gambar dengan fotomu, dan data-cat sesuai kategori -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="serif">Karya Pilihan</h2>
+      <span class="num">01 — 08</span>
+    </div>
+    <div class="filters">
+      <button class="active" data-filter="all">Semua</button>
+      <button data-filter="human">Human Interest</button>
+      <button data-filter="still">Still Life</button>
+      <button data-filter="event">Dokumentasi Acara</button>
+      <button data-filter="motion">Multimedia</button>
+    </div>
+    <div class="gallery">
+      <div class="g-item s1" data-cat="human"><img src="https://picsum.photos/seed/human1/700/1000" alt=""><div class="g-cap">Human Interest — Pasar Pagi</div></div>
+      <div class="g-item s2" data-cat="still"><img src="https://picsum.photos/seed/still1/900/600" alt=""><div class="g-cap">Still Life — Studi Cahaya</div></div>
+      <div class="g-item s3" data-cat="event"><img src="https://picsum.photos/seed/event1/900/1200" alt=""><div class="g-cap">Dokumentasi Acara — Wisuda</div></div>
+      <div class="g-item s4" data-cat="human"><img src="https://picsum.photos/seed/human2/900/600" alt=""><div class="g-cap">Human Interest — Sudut Kota</div></div>
+      <div class="g-item s5" data-cat="motion"><img src="https://picsum.photos/seed/motion1/1100/800" alt=""><div class="g-cap">Multimedia — Behind The Scenes</div></div>
+      <div class="g-item s6" data-cat="still"><img src="https://picsum.photos/seed/still2/700/700" alt=""><div class="g-cap">Still Life — Tekstur</div></div>
+      <div class="g-item s7" data-cat="event"><img src="https://picsum.photos/seed/event2/900/900" alt=""><div class="g-cap">Dokumentasi Acara — Konser Kampus</div></div>
+      <div class="g-item s8" data-cat="human"><img src="https://picsum.photos/seed/human3/900/900" alt=""><div class="g-cap">Human Interest — Potret</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <blockquote>“Yang saya cari bukan momen yang sempurna, tapi momen yang jujur.”</blockquote>
+  </div>
+</section>
+
+<!-- KONTAK: ganti email dan link sosial media -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 class="serif">Tertarik kolaborasi atau butuh dokumentasi visual? Mari mengobrol.</h2>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:namakamu@email.com">Email <span>↗</span></a>
+      <a href="https://instagram.com/username" target="_blank">Instagram <span>↗</span></a>
+      <a href="https://linkedin.com/in/username" target="_blank">LinkedIn <span>↗</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>© 2026 Nama Kamu</span>
+  <span>Fotografi & Multimedia</span>
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.filters button');
+  const items = document.querySelectorAll('.g-item');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      items.forEach(item => {
+        if(filter === 'all' || item.dataset.cat === filter){
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
